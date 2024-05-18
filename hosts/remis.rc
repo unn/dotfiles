@@ -1,0 +1,8 @@
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+source /opt/homebrew/opt/antidote/share/antidote/antidote.zsh
+antidote load ${HOME}/dotfiles/zsh/.zsh_plugins.txt
+
+. /opt/homebrew/opt/asdf/libexec/asdf.sh
+
+eval "$(starship init zsh)"
