@@ -171,8 +171,10 @@ defaults write com.apple.Safari com.apple.Safari.ContentPageGroupIdentifier.WebK
 defaults write NSGlobalDomain WebKitDeveloperExtras -bool true
 
 ###############################################################################
-# Spotlight                                                                   #
+# iTerm2                                                                   #
 ###############################################################################
+defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/dotfiles/"
+defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
 ###############################################################################
 # Activity Monitor                                                            #
