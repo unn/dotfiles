@@ -53,6 +53,7 @@ mine() {
   sudo chown -R ${USER} ${1:-.}
 }
 
+# Change directory and list the contents.
 cdl() {
   if [ "$1" ] ; then
     builtin cd "$1" && ls -lh
@@ -61,18 +62,34 @@ cdl() {
   fi
 }
 
+# Change directory to the root of the repo.
 cdr() {
   if [ "`git rev-parse --show-cdup`" != "" ] ; then
     cd `git rev-parse --show-cdup`;
   fi
 }
 
+# An updated pathmunge from Fedora https://pagure.io/setup/blob/master/f/profile#_11
 pathmunge () {
-  if ! echo $PATH | /usr/bin/grep -E -q "(^|:)$1($|:)" ; then
-     if [ "$2" = "after" ] ; then
+  case ":${PATH}:" in
+    *:"$1":*)
+      ;;
+    *)
+      if [ "$2" = "after" ] ; then
         PATH=$PATH:$1
-     else
+      else
         PATH=$1:$PATH
-     fi
+      fi
+  esac
+}
+
+sethostname() {
+  if [ "$1" ] ; then
+    sudo scutil --set HostName $1
+    sudo scutil --set LocalHostName $1
+    sudo scutil --set ComputerName $1
+    dscacheutil -flushcache
+  else
+    echo "supply a hostname in \$1"
   fi
 }
